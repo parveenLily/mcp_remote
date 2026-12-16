@@ -1,1 +1,68 @@
+original document:
 https://auth0.com/blog/secure-and-deploy-remote-mcp-servers-with-auth0-and-cloudflare/
+used google account;nehan2008(pass)
+
+cloudflare:
+https://dash.cloudflare.com/login?redirect_uri=%2F8fec2ea716857373a724e0de8c955a2b%2Fhome(google account)
+
+cloudflare mcp repository
+https://github.com/cloudflare/ai
+
+npm install wrangler --save-dev
+
+subdomain cloudflare:
+https://todos-api.parvendev.workers.dev/api/me
+curl --request GET --url https://todos-api.parvendev.workers.dev/api/todos --header "authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRZYUhQS25aOVlwdDMzdndlSlRUQSJ9.eyJpc3MiOiJodHRwczovL2Rldi1odGFscWswcG15ZHV0bmF6LnVzLmF1dGgwLmNvbS8iLCJzdWIiOiI4QTBaeDFZY2Z0Qm1iZjRWb2kxSms1QW5pTkFXcnRqUEBjbGllbnRzIiwiYXVkIjoidXJuOnRvZG9zLWFwaSIsImlhdCI6MTc5NzM2OTI3NiwiZXhwIjoxNzk3NDU1Njc2LCJzY29wZSI6InJlYWQ6dG9kb3MgcmVhZDpiaWxsaW5nIiwiZ3R5IjoiY2xpZW50LWNyZWRlbnRpYWxzIiwiYXpwIjoiOEEwWngxWWNmdEJtYmY0Vm9pMUprNUFuaU5BV3J0alAifQ.DaFYypLJBcSXA9caWXUVsPRpIQIUvxdMZeKT4PCcn_UAA7mQhgDTyYPcjv8DHdrWUOlnszwkXvS5FtU_GwAgmBNLXDGUtLALOwKSREc5h23D2Y2joNzZSvLvC4zRxFZM8durCh3WVk39enxwgLgd7v-MCSdnY3wVzOknLeDdhhDoSfNN1MXcQT4cH3cNciSCg80ZeiELYuxzbBKqoKDQwLNZATMFd9CT-ArqHQ6pSygbdw3LlUZOP1rkE0AUohsUvS_skZTh9W25Y53gw6Ciz5Q2P-MYAC6AdGE_WD6icp9Q2sc2xowOQqYbz2Q9LOiLRtXnau3k-eDzUg6oHTMeUA"
+
+configure and deploy remote mcp server on cloudflare with auth0: look at the documentation
+
+
+Auth0
+https://manage.auth0.com/dashboard/us/dev-htalqk0pmydutnaz/guided-onboarding(google account)
+
+
+
+curl --request POST --url https://dev-htalqk0pmydutnaz.us.auth0.com/oauth/token --header 'content-type: application/json' --data '{"client_id":"8A0Zx1YcftBmbf4Voi1Jk5AniNAWrtjP","client_secret":"vypVUEbl1eoBr8oMQzFIfGeqke_FEXgtgafo1HnBj12aMcAtWDCze8eH8FqJMZQw","audience":"urn:todos-api","grant_type":"client_credentials"}'
+Fixed:
+curl --request POST --url https://dev-htalqk0pmydutnaz.us.auth0.com/oauth/token --header "content-type: application/json" --data "{\"client_id\":\"8A0Zx1YcftBmbf4Voi1Jk5AniNAWrtjP\",\"client_secret\":\"vypVUEbl1eoBr8oMQzFIfGeqke_FEXgtgafo1HnBj12aMcAtWDCze8eH8FqJMZQw\",\"audience\":\"urn:todos-api\",\"grant_type\":\"client_credentials\"}"
+
+C:\WINDOWS\system32>curl --request POST --url https://dev-htalqk0pmydutnaz.us.auth0.com/oauth/token --header "content-type: application/json" --data "{\"client_id\":\"8A0Zx1YcftBmbf4Voi1Jk5AniNAWrtjP\",\"client_secret\":\"vypVUEbl1eoBr8oMQzFIfGeqke_FEXgtgafo1HnBj12aMcAtWDCze8eH8FqJMZQw\",\"audience\":\"urn:todos-api\",\"grant_type\":\"client_credentials\"}"
+{"access_token":"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRZYUhQS25aOVlwdDMzdndlSlRUQSJ9.eyJpc3MiOiJodHRwczovL2Rldi1odGFscWswcG15ZHV0bmF6LnVzLmF1dGgwLmNvbS8iLCJzdWIiOiI4QTBaeDFZY2Z0Qm1iZjRWb2kxSms1QW5pTkFXcnRqUEBjbGllbnRzIiwiYXVkIjoidXJuOnRvZG9zLWFwaSIsImlhdCI6MTc5NzM1MzIzNywiZXhwIjoxNzk3NDM5NjM3LCJndHkiOiJjbGllbnQtY3JlZGVudGlhbHMiLCJhenAiOiI4QTBaeDFZY2Z0Qm1iZjRWb2kxSms1QW5pTkFXcnRqUCJ9.FehtILXwFHAzDcnAEevLf-t2hZ2IdBUwYSlq7Zepwkk2J4w7SsBt7jhRpEFqeeyRg5TJRX-SCnJIXlWWAgR1CYvaM7P9gAWurkq6ZlnwzJFiKCoY95-99bqN_uIgm5iG9eNnN2JXo2M1mCeJIBPOWlaOgps4udt17_bXeF2ORA4wt539XEfKRXx2FrZ0udMY8A6fCGIKOH9Lx1u9eQb2t-5zylGNYBFacRAwgPMMb62aImPE5RlrXPxGaEWgjKwj2Vg71GurbIsesNvo0Uw0PWgJ-vx0myb5gzsMcbLGM4GHoZjwJN9smcTlW_grvyCsScigRnkLOis5kUXwk2Vjmw","expires_in":86400,"token_type":"Bearer"}
+
+
+curl --request GET  --url http://127.0.0.1:8789/api/todos/ --header 'authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRZYUhQS25aOVlwdDMzdndlSlRUQSJ9.eyJpc3MiOiJodHRwczovL2Rldi1odGFscWswcG15ZHV0bmF6LnVzLmF1dGgwLmNvbS8iLCJzdWIiOiI4QTBaeDFZY2Z0Qm1iZjRWb2kxSms1QW5pTkFXcnRqUEBjbGllbnRzIiwiYXVkIjoidXJuOnRvZG9zLWFwaSIsImlhdCI6MTc5NzM1MzIzNywiZXhwIjoxNzk3NDM5NjM3LCJndHkiOiJjbGllbnQtY3JlZGVudGlhbHMiLCJhenAiOiI4QTBaeDFZY2Z0Qm1iZjRWb2kxSms1QW5pTkFXcnRqUCJ9.FehtILXwFHAzDcnAEevLf-t2hZ2IdBUwYSlq7Zepwkk2J4w7SsBt7jhRpEFqeeyRg5TJRX-SCnJIXlWWAgR1CYvaM7P9gAWurkq6ZlnwzJFiKCoY95-99bqN_uIgm5iG9eNnN2JXo2M1mCeJIBPOWlaOgps4udt17_bXeF2ORA4wt539XEfKRXx2FrZ0udMY8A6fCGIKOH9Lx1u9eQb2t-5zylGNYBFacRAwgPMMb62aImPE5RlrXPxGaEWgjKwj2Vg71GurbIsesNvo0Uw0PWgJ-vx0myb5gzsMcbLGM4GHoZjwJN9smcTlW_grvyCsScigRnkLOis5kUXwk2Vjmw'
+
+
+
+
+right:
+curl --request POST --url https://dev-htalqk0pmydutnaz.us.auth0.com/oauth/token --header "content-type: application/json" --data "{\"client_id\":\"8A0Zx1YcftBmbf4Voi1Jk5AniNAWrtjP\",\"client_secret\":\"mkGKi2szmxG7KjUvWgPXmF1yD-VQ2ku4zXK32MSvMCgKmblRuL6BoZ6sQZ4ygO40\",\"audience\":\"urn:todos-api\",\"grant_type\":\"client_credentials\"}"
+curl --request GET --url http://127.0.0 --header "authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRZYUhQS25aOVlwdDMzdndlSlRUQSJ9.eyJpc3MiOiJodHRwczovL2Rldi1odGFscWswcG15ZHV0bmF6LnVzLmF1dGgwLmNvbS8iLCJzdWIiOiI4QTBaeDFZY2Z0Qm1iZjRWb2kxSms1QW5pTkFXcnRqUEBjbGllbnRzIiwiYXVkIjoidXJuOnRvZG9zLWFwaSIsImlhdCI6MTc5NzM2OTI3NiwiZXhwIjoxNzk3NDU1Njc2LCJzY29wZSI6InJlYWQ6dG9kb3MgcmVhZDpiaWxsaW5nIiwiZ3R5IjoiY2xpZW50LWNyZWRlbnRpYWxzIiwiYXpwIjoiOEEwWngxWWNmdEJtYmY0Vm9pMUprNUFuaU5BV3J0alAifQ.DaFYypLJBcSXA9caWXUVsPRpIQIUvxdMZeKT4PCcn_UAA7mQhgDTyYPcjv8DHdrWUOlnszwkXvS5FtU_GwAgmBNLXDGUtLALOwKSREc5h23D2Y2joNzZSvLvC4zRxFZM8durCh3WVk39enxwgLgd7v-MCSdnY3wVzOknLeDdhhDoSfNN1MXcQT4cH3cNciSCg80ZeiELYuxzbBKqoKDQwLNZATMFd9CT-ArqHQ6pSygbdw3LlUZOP1rkE0AUohsUvS_skZTh9W25Y53gw6Ciz5Q2P-MYAC6AdGE_WD6icp9Q2sc2xowOQqYbz2Q9LOiLRtXnau3k-eDzUg6oHTMeUA","scope":"read:todos read:billing","expires_in":86400,"token_type":"Bearer"
+
+{"access_token":"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRZYUhQS25aOVlwdDMzdndlSlRUQSJ9.eyJpc3MiOiJodHRwczovL2Rldi1odGFscWswcG15ZHV0bmF6LnVzLmF1dGgwLmNvbS8iLCJzdWIiOiI4QTBaeDFZY2Z0Qm1iZjRWb2kxSms1QW5pTkFXcnRqUEBjbGllbnRzIiwiYXVkIjoidXJuOnRvZG9zLWFwaSIsImlhdCI6MTc5NzM2OTI3NiwiZXhwIjoxNzk3NDU1Njc2LCJzY29wZSI6InJlYWQ6dG9kb3MgcmVhZDpiaWxsaW5nIiwiZ3R5IjoiY2xpZW50LWNyZWRlbnRpYWxzIiwiYXpwIjoiOEEwWngxWWNmdEJtYmY0Vm9pMUprNUFuaU5BV3J0alAifQ.DaFYypLJBcSXA9caWXUVsPRpIQIUvxdMZeKT4PCcn_UAA7mQhgDTyYPcjv8DHdrWUOlnszwkXvS5FtU_GwAgmBNLXDGUtLALOwKSREc5h23D2Y2joNzZSvLvC4zRxFZM8durCh3WVk39enxwgLgd7v-MCSdnY3wVzOknLeDdhhDoSfNN1MXcQT4cH3cNciSCg80ZeiELYuxzbBKqoKDQwLNZATMFd9CT-ArqHQ6pSygbdw3LlUZOP1rkE0AUohsUvS_skZTh9W25Y53gw6Ciz5Q2P-MYAC6AdGE_WD6icp9Q2sc2xowOQqYbz2Q9LOiLRtXnau3k-eDzUg6oHTMeUA","scope":"read:todos read:billing","expires_in":86400,"token_type":"Bearer"}
+
+curl --request GET --url http://localhost:8789/api/todos --header "authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRZYUhQS25aOVlwdDMzdndlSlRUQSJ9.eyJpc3MiOiJodHRwczovL2Rldi1odGFscWswcG15ZHV0bmF6LnVzLmF1dGgwLmNvbS8iLCJzdWIiOiI4QTBaeDFZY2Z0Qm1iZjRWb2kxSms1QW5pTkFXcnRqUEBjbGllbnRzIiwiYXVkIjoidXJuOnRvZG9zLWFwaSIsImlhdCI6MTc5NzM2OTI3NiwiZXhwIjoxNzk3NDU1Njc2LCJzY29wZSI6InJlYWQ6dG9kb3MgcmVhZDpiaWxsaW5nIiwiZ3R5IjoiY2xpZW50LWNyZWRlbnRpYWxzIiwiYXpwIjoiOEEwWngxWWNmdEJtYmY0Vm9pMUprNUFuaU5BV3J0alAifQ.DaFYypLJBcSXA9caWXUVsPRpIQIUvxdMZeKT4PCcn_UAA7mQhgDTyYPcjv8DHdrWUOlnszwkXvS5FtU_GwAgmBNLXDGUtLALOwKSREc5h23D2Y2joNzZSvLvC4zRxFZM8durCh3WVk39enxwgLgd7v-MCSdnY3wVzOknLeDdhhDoSfNN1MXcQT4cH3cNciSCg80ZeiELYuxzbBKqoKDQwLNZATMFd9CT-ArqHQ6pSygbdw3LlUZOP1rkE0AUohsUvS_skZTh9W25Y53gw6Ciz5Q2P-MYAC6AdGE_WD6icp9Q2sc2xowOQqYbz2Q9LOiLRtXnau3k-eDzUg6oHTMeUA"
+
+
+
+--npx wrangler secret put AUTH0_DOMAIN
+--npx wrangler secret put AUTH0_AUDIENCE
+--npx wrangler deploy
+--mpx wrangler kv namespace create "OAUTH_KV"
+npx @modelcontextprotocol/inspector
+http://127.0.0.1:6275/sandbox
+
+todo api:
+ http://127.0.0.1:8789
+ 
+ instpector:
+ http://127.0.0.1:6274/?MCP_INSPECTOR_API_TOKEN=6ba3eef93cb80eb94b553863b3d5e141a3638279fa23e1eed7c1564f42ade199
+ 
+ remote_mcp :
+ http://127.0.0.1:8788
+
+Remote MCP Server:
+clientid:0wVSpHEzmFkw9qEUCeghsdkCIOiL3eHB
+clientsecret:2_40tNe1zbrTge0ofg9ku9cCXbjV7u74cB-AXRzhGr86a0AJRszG2R7MrC6yOwi_
+
+
