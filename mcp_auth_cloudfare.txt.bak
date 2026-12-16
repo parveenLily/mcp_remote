@@ -1,6 +1,7 @@
 original document:
 https://auth0.com/blog/secure-and-deploy-remote-mcp-servers-with-auth0-and-cloudflare/
 used google account;nehan2008(pass)
+https://github.com/cloudflare/ai/tree/main/demos/remote-mcp-auth0
 
 cloudflare:
 https://dash.cloudflare.com/login?redirect_uri=%2F8fec2ea716857373a724e0de8c955a2b%2Fhome(google account)
@@ -48,7 +49,18 @@ curl --request GET --url http://localhost:8789/api/todos --header "authorization
 --npx wrangler secret put AUTH0_DOMAIN
 --npx wrangler secret put AUTH0_AUDIENCE
 --npx wrangler deploy
---mpx wrangler kv namespace create "OAUTH_KV"
+--npx wrangler kv namespace create "OAUTH_KV"
+npx @modelcontextprotocol/inspector
+http://127.0.0.1:6275/sandbox
+
+todo api:
+ http://127.0.0.1:8789
+ 
+ instpector:
+ http://127.0.0.1:6274/?MCP_INSPECTOR_API_TOKEN=6ba3eef93cb80eb94b553863b3d5e141a3638279fa23e1eed7c1564f42ade199
+ 
+ remote_mcp :
+ http://127.0.0.1:8788
 
 Remote MCP Server:
 clientid:0wVSpHEzmFkw9qEUCeghsdkCIOiL3eHB

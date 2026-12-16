@@ -2,6 +2,8 @@
 
 interface Env {
     MCP_RESOURCE: string;
+    AUTH0_CALLBACK_URL: string;
+    MCP_OBJECT: DurableObjectNamespace;
     NODE_ENV: string
     OAUTH_KV: KVNamespace
     AUTH0_DOMAIN: string
@@ -17,6 +19,8 @@ interface Env {
 declare namespace Cloudflare {
     interface Env {
     	MCP_RESOURCE: string;
+        AUTH0_CALLBACK_URL: string;
+        MCP_OBJECT: DurableObjectNamespace;
         NODE_ENV: string
         OAUTH_KV: KVNamespace
         AUTH0_DOMAIN: string

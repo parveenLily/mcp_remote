@@ -109,7 +109,7 @@ export async function authorize(c: Context<{ Bindings: Env & { OAUTH_PROVIDER: O
 
 		const authorizationUrl = new URL(as.authorization_endpoint!);
 		authorizationUrl.searchParams.set("client_id", c.env.AUTH0_CLIENT_ID);
-		authorizationUrl.searchParams.set("redirect_uri", new URL("/callback", c.req.url).href);
+		authorizationUrl.searchParams.set("redirect_uri", c.env.AUTH0_CALLBACK_URL);
 		authorizationUrl.searchParams.set("response_type", "code");
 		authorizationUrl.searchParams.set("audience", c.env.AUTH0_AUDIENCE);
 		authorizationUrl.searchParams.set("scope", c.env.AUTH0_SCOPE);
@@ -215,7 +215,7 @@ export async function confirmConsent(
 		// Redirect to Auth0's authorization endpoint
 		const authorizationUrl = new URL(as.authorization_endpoint!);
 		authorizationUrl.searchParams.set("client_id", c.env.AUTH0_CLIENT_ID);
-		authorizationUrl.searchParams.set("redirect_uri", new URL("/callback", c.req.url).href);
+		authorizationUrl.searchParams.set("redirect_uri", c.env.AUTH0_CALLBACK_URL);
 		authorizationUrl.searchParams.set("response_type", "code");
 		authorizationUrl.searchParams.set("audience", c.env.AUTH0_AUDIENCE);
 		authorizationUrl.searchParams.set("scope", c.env.AUTH0_SCOPE);
@@ -297,7 +297,7 @@ export async function callback(c: Context<{ Bindings: Env & { OAUTH_PROVIDER: OA
 		client,
 		clientAuth,
 		params,
-		new URL("/callback", c.req.url).href,
+		c.env.AUTH0_CALLBACK_URL,
 		auth0Data.codeVerifier,
 	);
 
