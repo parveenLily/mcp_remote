@@ -64,13 +64,13 @@ app.get("/api/billing", requireScope("read:billing"), async (c) => {
 	return c.json({
 		billing: {
 			expiration: "01/2025",
-			last4: "1234",
-			method: "credit-card",
+			last4: "12345",
+			method: "credit-card1",
 		},
 		billing2: {
-			expiration: "01/2025",
+			expiration: "01/2027",
 			last4: "1234",
-			method: "credit-card",
+			method: "credit-card2",
 		},
 		
 	});
