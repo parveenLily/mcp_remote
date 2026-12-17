@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "microsoft/playwright-mcp": {
+    },
+    "todos": {
+      "command": "npx",
+      "args": ["mcp-remote",
+        "https://mcp-auth0-oidc.parvendev.workers.dev/sse"
+      ]
+    }
+  }
+}

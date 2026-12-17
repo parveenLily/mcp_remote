@@ -17,6 +17,8 @@ curl --request GET --url https://todos-api.parvendev.workers.dev/api/todos --hea
 
 configure and deploy remote mcp server on cloudflare with auth0: look at the documentation
 
+https://todos-api.parvendev.workers.dev/
+
 
 Auth0
 https://manage.auth0.com/dashboard/us/dev-htalqk0pmydutnaz/guided-onboarding(google account)
@@ -50,6 +52,13 @@ curl --request GET --url http://localhost:8789/api/todos --header "authorization
 --npx wrangler secret put AUTH0_DOMAIN
 --npx wrangler secret put AUTH0_AUDIENCE
 --npx wrangler deploy
+or bulk deploy:
+npx wrangler secret bulk .dev.vars
+deploy worker:
+wrangler deploy or npx wrangler deploy
+
+ https://mcp-auth0-oidc.parvendev.workers.dev
+Current Version ID: f306ef3f-c47b-4706-9d1c-5e160a0540fc
 --npx wrangler kv namespace create "OAUTH_KV"
 npx @modelcontextprotocol/inspector
 http://127.0.0.1:6275/sandbox
@@ -67,4 +76,9 @@ Remote MCP Server:
 clientid:0wVSpHEzmFkw9qEUCeghsdkCIOiL3eHB
 clientsecret:2_40tNe1zbrTge0ofg9ku9cCXbjV7u74cB-AXRzhGr86a0AJRszG2R7MrC6yOwi_
 
+https://mcp-auth0-oidc.parvendev.workers.dev/authorize?response_type=code&client_id=SCYlQjcx4euhj2rc&code_challenge=JVe6W-1i_EGS5f-l_yYdLrC6y_y3rkZtRlFu3SUaz-Y&code_challenge_method=S256&redirect_uri=https%3A%2F%2Fplayground.ai.cloudflare.com%2Fagents%2Fplayground%2Fplayground-nEpKy5bQriCPosSNVW011%2Fcallback&state=6uK4veb5vnkBPa-Uwcar_.T4cdgvPS&resource=https%3A%2F%2Fmcp-auth0-oidc.parvendev.workers.dev%2Fsse
 
+install mcp-remote(third party proxy):
+
+npm install -g mcp-remote
+where.exe mcp-remote

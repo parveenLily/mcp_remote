@@ -11,9 +11,23 @@
 	// The URL MCP clients connect to. Set it to your deployed URL, for example
 	// https://<worker-name>.<your-subdomain>.workers.dev/sse
 	"vars": {
-		"MCP_RESOURCE": "http://localhost:8788/sse",
-		"AUTH0_CALLBACK_URL": "http://localhost:8788/callback",
+		"MCP_RESOURCE": "https://mcp-auth0-oidc.parvendev.workers.dev/sse",
+		"AUTH0_CALLBACK_URL": "https://mcp-auth0-oidc.parvendev.workers.dev/callback",
+		"AUTH0_DOMAIN": "dev-htalqk0pmydutnaz.us.auth0.com",
+		"AUTH0_AUDIENCE": "urn:todos-api",
+		"AUTH0_CLIENT_ID": "0wVSpHEzmFkw9qEUCeghsdkCIOiL3eHB",
+		"AUTH0_CLIENT_SECRET": "2_40tNe1zbrTge0ofg9ku9cCXbjV7u74cB-AXRzhGr86a0AJRszG2R7MrC6yOwi_",
+		"AUTH0_SCOPE": "openid email profile offline_access read:todos read:billing",
+		"NODE_ENV": "development",
+		"#API_BASE_URL":"http://localhost:8789",
+		"API_BASE_URL":"https://todos-api.parvendev.workers.dev",
+		"#MCP_RESOURCE_dup":"http://localhost:8788/sse",
+		
+		"#AUTH0_CALLBACK_URL":"http://localhost:8788/callback",
+		"COOKIE_ENCRYPTION_KEY":"a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2"
 	},
+
+	
 	"durable_objects": {
 		"bindings": [
 			{

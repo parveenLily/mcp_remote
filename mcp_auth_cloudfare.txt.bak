@@ -1,7 +1,7 @@
 original document:
 https://auth0.com/blog/secure-and-deploy-remote-mcp-servers-with-auth0-and-cloudflare/
 used google account;nehan2008(pass)
-https://github.com/cloudflare/ai/tree/main/demos/remote-mcp-auth0
+
 
 cloudflare:
 https://dash.cloudflare.com/login?redirect_uri=%2F8fec2ea716857373a724e0de8c955a2b%2Fhome(google account)
@@ -17,9 +17,12 @@ curl --request GET --url https://todos-api.parvendev.workers.dev/api/todos --hea
 
 configure and deploy remote mcp server on cloudflare with auth0: look at the documentation
 
+https://todos-api.parvendev.workers.dev/
+
 
 Auth0
 https://manage.auth0.com/dashboard/us/dev-htalqk0pmydutnaz/guided-onboarding(google account)
+https://github.com/cloudflare/ai/tree/main/demos/remote-mcp-auth0
 
 
 
@@ -49,6 +52,11 @@ curl --request GET --url http://localhost:8789/api/todos --header "authorization
 --npx wrangler secret put AUTH0_DOMAIN
 --npx wrangler secret put AUTH0_AUDIENCE
 --npx wrangler deploy
+or bulk deploy:
+npx wrangler secret bulk .dev.vars
+deploy worker:
+wrangler deploy
+
 --npx wrangler kv namespace create "OAUTH_KV"
 npx @modelcontextprotocol/inspector
 http://127.0.0.1:6275/sandbox
