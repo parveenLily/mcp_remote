@@ -67,6 +67,12 @@ app.get("/api/billing", requireScope("read:billing"), async (c) => {
 			last4: "1234",
 			method: "credit-card",
 		},
+		billing2: {
+			expiration: "01/2025",
+			last4: "1234",
+			method: "credit-card",
+		},
+		
 	});
 });
 
